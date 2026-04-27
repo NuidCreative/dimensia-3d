@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import SHAPE_ICONS from './ShapeIcons'
 
 const QUESTIONS = [
   {
     id: 1,
     category: 'Kubus',
-    icon: '🧊',
+    shapeId: 'kubus',
     question: 'Sebuah kubus memiliki panjang sisi 5 cm. Berapakah volumenya?',
     hint: 'V = s³',
     answer: 125,
@@ -14,7 +15,7 @@ const QUESTIONS = [
   {
     id: 2,
     category: 'Kubus',
-    icon: '🧊',
+    shapeId: 'kubus',
     question: 'Hitunglah luas permukaan kubus dengan sisi 4 cm!',
     hint: 'L = 6 × s²',
     answer: 96,
@@ -24,7 +25,7 @@ const QUESTIONS = [
   {
     id: 3,
     category: 'Balok',
-    icon: '📦',
+    shapeId: 'balok',
     question: 'Volume balok dengan panjang 6 cm, lebar 4 cm, dan tinggi 3 cm adalah?',
     hint: 'V = p × l × t',
     answer: 72,
@@ -34,7 +35,7 @@ const QUESTIONS = [
   {
     id: 4,
     category: 'Bola',
-    icon: '🔮',
+    shapeId: 'bola',
     question: 'Volume bola dengan jari-jari 3 cm adalah? (bulatkan ke satuan)',
     hint: 'V = 4/3 × π × r³',
     answer: 113,
@@ -44,7 +45,7 @@ const QUESTIONS = [
   {
     id: 5,
     category: 'Tabung',
-    icon: '🥫',
+    shapeId: 'tabung',
     question: 'Volume tabung dengan jari-jari 7 cm dan tinggi 10 cm? (bulatkan)',
     hint: 'V = π × r² × t',
     answer: 1539,
@@ -54,7 +55,7 @@ const QUESTIONS = [
   {
     id: 6,
     category: 'Kerucut',
-    icon: '🍦',
+    shapeId: 'kerucut',
     question: 'Volume kerucut dengan r = 6 cm dan t = 8 cm? (bulatkan)',
     hint: 'V = 1/3 × π × r² × t',
     answer: 301,
@@ -64,7 +65,7 @@ const QUESTIONS = [
   {
     id: 7,
     category: 'Limas',
-    icon: '🔺',
+    shapeId: 'limas',
     question: 'Volume limas segi empat dengan sisi alas 6 cm dan tinggi 9 cm?',
     hint: 'V = 1/3 × s² × t',
     answer: 108,
@@ -74,7 +75,7 @@ const QUESTIONS = [
   {
     id: 8,
     category: 'Kubus',
-    icon: '🧊',
+    shapeId: 'kubus',
     question: 'Diagonal ruang kubus dengan sisi 4 cm? (bulatkan ke satuan)',
     hint: 'd = s × √3',
     answer: 7,
@@ -84,7 +85,7 @@ const QUESTIONS = [
   {
     id: 9,
     category: 'Bola',
-    icon: '🔮',
+    shapeId: 'bola',
     question: 'Luas permukaan bola dengan jari-jari 7 cm? (bulatkan)',
     hint: 'L = 4 × π × r²',
     answer: 616,
@@ -94,7 +95,7 @@ const QUESTIONS = [
   {
     id: 10,
     category: 'Balok',
-    icon: '📦',
+    shapeId: 'balok',
     question: 'Luas permukaan balok dengan p=8, l=5, t=3 cm?',
     hint: 'L = 2(pl + pt + lt)',
     answer: 158,
@@ -113,6 +114,7 @@ export default function QuickPractice() {
   const [showExplanation, setShowExplanation] = useState(false)
 
   const question = QUESTIONS[currentQ]
+  const IconComp = SHAPE_ICONS[question.shapeId]
 
   const checkAnswer = () => {
     if (!userAnswer.trim()) return
@@ -183,7 +185,7 @@ export default function QuickPractice() {
           {/* Progress */}
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'24px' }}>
             <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
-              <span style={{ fontSize:'28px' }}>{question.icon}</span>
+              {IconComp && <IconComp size={28} color="#60a5fa" />}
               <span style={{ fontSize:'13px', fontWeight:600, color:'#60a5fa', background:'rgba(59,130,246,0.15)', padding:'4px 14px', borderRadius:'50px' }}>{question.category}</span>
             </div>
             <span style={{ fontSize:'13px', color:'rgba(255,255,255,0.35)', fontWeight:500 }}>
@@ -254,7 +256,7 @@ export default function QuickPractice() {
                   fontWeight:700, fontSize:'15px',
                   color: feedback === 'correct' ? '#4ade80' : '#f87171',
                 }}>
-                  {feedback === 'correct' ? 'Benar! Hebat! 🎉' : `Salah! Jawaban yang benar: ${question.answer} ${question.unit}`}
+                  {feedback === 'correct' ? 'Benar! Hebat!' : `Salah! Jawaban yang benar: ${question.answer} ${question.unit}`}
                 </span>
               </div>
               {showExplanation && (

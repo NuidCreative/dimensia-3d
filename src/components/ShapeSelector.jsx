@@ -1,11 +1,11 @@
 import { SHAPE_LIST } from '../data/shapes'
+import SHAPE_ICONS from './ShapeIcons'
 
 export default function ShapeSelector({ selectedShape, onSelect }) {
   return (
     <section id="shapes" style={{ padding:'80px 0', background:'linear-gradient(180deg, transparent, rgba(59,130,246,0.02), transparent)' }}>
       <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 40px' }}>
-        
-        {/* Header */}
+
         <div style={{ textAlign:'center', marginBottom:'48px' }}>
           <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:'50px', padding:'6px 18px', marginBottom:'16px' }}>
             <span style={{ fontSize:'11px', color:'#60a5fa', fontWeight:700, textTransform:'uppercase', letterSpacing:'1.5px' }}>Pilih Materi</span>
@@ -18,10 +18,10 @@ export default function ShapeSelector({ selectedShape, onSelect }) {
           </p>
         </div>
 
-        {/* Grid */}
         <div style={{ display:'grid', gridTemplateColumns:'repeat(7, 1fr)', gap:'14px' }} className="shape-grid">
           {SHAPE_LIST.map(shape => {
             const isActive = selectedShape === shape.id
+            const IconComp = SHAPE_ICONS[shape.id]
             return (
               <button key={shape.id} onClick={() => onSelect(shape.id)}
                 style={{
@@ -35,7 +35,7 @@ export default function ShapeSelector({ selectedShape, onSelect }) {
                 onMouseEnter={e => { if(!isActive) { e.currentTarget.style.background='rgba(255,255,255,0.08)'; e.currentTarget.style.transform='translateY(-6px)'; e.currentTarget.style.boxShadow='0 8px 20px rgba(0,0,0,0.3)' }}}
                 onMouseLeave={e => { if(!isActive) { e.currentTarget.style.background='rgba(255,255,255,0.04)'; e.currentTarget.style.transform='translateY(0)'; e.currentTarget.style.boxShadow='none' }}}
               >
-                <span style={{ fontSize:'40px', lineHeight:1 }}>{shape.icon}</span>
+                {IconComp && <IconComp size={44} color={isActive ? '#60a5fa' : shape.color} />}
                 <span style={{ fontSize:'13px', fontWeight:700, color: isActive ? '#60a5fa' : 'rgba(255,255,255,0.7)' }}>{shape.name}</span>
               </button>
             )
@@ -44,12 +44,8 @@ export default function ShapeSelector({ selectedShape, onSelect }) {
       </div>
 
       <style>{`
-        @media (max-width: 1024px) {
-          .shape-grid { grid-template-columns: repeat(4, 1fr) !important; }
-        }
-        @media (max-width: 640px) {
-          .shape-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
+        @media (max-width: 1024px) { .shape-grid { grid-template-columns: repeat(4, 1fr) !important; } }
+        @media (max-width: 640px) { .shape-grid { grid-template-columns: repeat(2, 1fr) !important; } }
       `}</style>
     </section>
   )
