@@ -36,7 +36,17 @@ export default function Navbar() {
 
           {/* Logo */}
           <button onClick={() => scrollTo('hero')} style={{ display:'flex', alignItems:'center', gap:'10px', background:'none', border:'none', cursor:'pointer' }}>
-            <div style={{ width:'40px', height:'40px', borderRadius:'12px', background:'linear-gradient(135deg, #3b82f6, #06b6d4)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'20px', boxShadow:'0 4px 15px rgba(59,130,246,0.3)' }}>⬡</div>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="DIMENSIA-3D Logo"
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '12px',
+                objectFit: 'contain',
+                filter: 'drop-shadow(0 4px 15px rgba(59,130,246,0.3))',
+              }}
+            />
             <span className="gradient-text nav-logo-text" style={{ fontSize:'17px', fontWeight:800 }}>DIMENSIA-3D</span>
           </button>
 

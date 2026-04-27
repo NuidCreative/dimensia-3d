@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer id="about" style={{ padding:'80px 0 40px', borderTop:'1px solid rgba(255,255,255,0.05)' }}>
       <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 40px' }}>
-        
+
         <div style={{ textAlign:'center', marginBottom:'48px' }}>
           <h2 style={{ fontSize:'clamp(1.8rem, 3vw, 2.5rem)', fontWeight:800, marginBottom:'12px' }}>
             <span className="gradient-text">Tentang Aplikasi</span>
@@ -30,7 +30,17 @@ export default function Footer() {
 
         <div style={{ textAlign:'center' }}>
           <div style={{ display:'flex', alignItems:'center', justifyContent:'center', gap:'10px', marginBottom:'16px' }}>
-            <div style={{ width:'36px', height:'36px', borderRadius:'10px', background:'linear-gradient(135deg, #3b82f6, #06b6d4)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'16px' }}>⬡</div>
+            <img
+              src={`${import.meta.env.BASE_URL}logo.png`}
+              alt="DIMENSIA-3D Logo"
+              style={{
+                width: '36px',
+                height: '36px',
+                borderRadius: '10px',
+                objectFit: 'contain',
+                filter: 'drop-shadow(0 4px 12px rgba(59,130,246,0.3))',
+              }}
+            />
             <span className="gradient-text" style={{ fontWeight:800, fontSize:'16px' }}>DIMENSIA-3D</span>
           </div>
           <p style={{ fontSize:'12px', color:'rgba(255,255,255,0.2)' }}>© 2025 DIMENSIA-3D. Media Pembelajaran Interaktif Bangun Ruang Berbasis Web 3D.</p>
