@@ -4,7 +4,7 @@ import SHAPE_ICONS from './ShapeIcons'
 export default function ShapeSelector({ selectedShape, onSelect }) {
   return (
     <section id="shapes" style={{ padding:'80px 0', background:'linear-gradient(180deg, transparent, rgba(59,130,246,0.02), transparent)' }}>
-      <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 40px' }}>
+      <div className="section-padding" style={{ maxWidth:'1200px', margin:'0 auto' }}>
 
         <div style={{ textAlign:'center', marginBottom:'48px' }}>
           <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:'50px', padding:'6px 18px', marginBottom:'16px' }}>
@@ -44,8 +44,8 @@ export default function ShapeSelector({ selectedShape, onSelect }) {
       </div>
 
       <style>{`
-        @media (max-width: 1024px) { .shape-grid { grid-template-columns: repeat(4, 1fr) !important; } }
-        @media (max-width: 640px) { .shape-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+        @media (max-width: 1024px) { .shape-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important; } }
+        @media (max-width: 640px) { .shape-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; } .shape-grid button { padding: 16px 8px !important; } }
       `}</style>
     </section>
   )

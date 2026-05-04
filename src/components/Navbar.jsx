@@ -31,8 +31,8 @@ export default function Navbar() {
       backdropFilter: scrolled ? 'blur(20px)' : 'none',
       borderBottom: scrolled ? '1px solid rgba(255,255,255,0.05)' : 'none',
     }}>
-      <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 40px' }}>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', height:'72px' }}>
+      <div className="section-padding" style={{ maxWidth:'1200px', margin:'0 auto' }}>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', height:'64px' }}>
 
           {/* Logo */}
           <button onClick={() => scrollTo('hero')} style={{ display:'flex', alignItems:'center', gap:'10px', background:'none', border:'none', cursor:'pointer' }}>

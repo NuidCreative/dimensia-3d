@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer id="about" style={{ padding:'80px 0 40px', borderTop:'1px solid rgba(255,255,255,0.05)' }}>
-      <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 40px' }}>
+      <div className="section-padding" style={{ maxWidth:'1200px', margin:'0 auto' }}>
 
         <div style={{ textAlign:'center', marginBottom:'48px' }}>
           <h2 style={{ fontSize:'clamp(1.8rem, 3vw, 2.5rem)', fontWeight:800, marginBottom:'12px' }}>

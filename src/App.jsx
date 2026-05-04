@@ -36,8 +36,8 @@ export default function App() {
 
       {/* LEARNING PANEL */}
       <section id="learn" style={{ paddingBottom:'80px' }}>
-        <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 40px' }}>
-          
+        <div className="section-padding" style={{ maxWidth:'1200px', margin:'0 auto' }}>
+
           <div style={{ textAlign:'center', marginBottom:'40px' }}>
             <h2 style={{ fontSize:'clamp(1.8rem, 4vw, 2.8rem)', fontWeight:800, marginBottom:'12px' }}>
               <span className="gradient-text">Panel Pembelajaran</span>
@@ -47,7 +47,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="glass-strong" style={{ padding:'20px 28px', marginBottom:'24px' }}>
+          <div className="glass-strong" style={{ padding:'16px 20px', marginBottom:'24px' }}>
             <ControlPanel shape={shape} color={color} onColorChange={setColor} onReset={handleReset} />
           </div>
 
@@ -57,7 +57,7 @@ export default function App() {
                 <Canvas3D shapeId={selectedShape} visualization={visualization} color={color} />
               </div>
             </div>
-            <div className="glass" style={{ padding:'28px', maxHeight:'530px', overflowY:'auto' }}>
+            <div className="glass learn-formula" style={{ padding:'28px', maxHeight:'530px', overflowY:'auto' }}>
               <FormulaPanel shape={shape} activeFormula={activeFormula} onFormulaChange={setActiveFormula} />
             </div>
           </div>
@@ -78,10 +78,11 @@ export default function App() {
       <style>{`
         @media (max-width: 1024px) {
           .learn-grid { grid-template-columns: 1fr !important; }
-          .learn-canvas { height: 380px !important; }
+          .learn-canvas { height: 350px !important; }
         }
         @media (max-width: 640px) {
-          .learn-canvas { height: 300px !important; }
+          .learn-canvas { height: 280px !important; }
+          .learn-formula { padding: 18px !important; max-height: none !important; }
         }
       `}</style>
     </div>

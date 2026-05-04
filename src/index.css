@@ -138,3 +138,15 @@ input[type="number"] {
 .animate-fadeInUp {
   animation: fadeInUp 0.7s ease-out both;
 }
+
+.section-padding {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

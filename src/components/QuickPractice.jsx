@@ -148,8 +148,8 @@ export default function QuickPractice() {
 
   return (
     <section id="practice" style={{ padding:'80px 0', background:'linear-gradient(180deg, transparent, rgba(59,130,246,0.03), transparent)' }}>
-      <div style={{ maxWidth:'1200px', margin:'0 auto', padding:'0 40px' }}>
-        
+      <div className="section-padding" style={{ maxWidth:'1200px', margin:'0 auto' }}>
+
         {/* Header */}
         <div style={{ textAlign:'center', marginBottom:'48px' }}>
           <div style={{ display:'inline-flex', alignItems:'center', gap:'8px', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:'50px', padding:'6px 18px', marginBottom:'16px' }}>
@@ -180,8 +180,8 @@ export default function QuickPractice() {
         </div>
 
         {/* Question Card */}
-        <div className="glass-strong" style={{ maxWidth:'700px', margin:'0 auto', padding:'36px', position:'relative', overflow:'hidden' }}>
-          
+        <div className="glass-strong question-card" style={{ maxWidth:'700px', margin:'0 auto', padding:'36px', position:'relative', overflow:'hidden' }}>
+
           {/* Progress */}
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'24px' }}>
             <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
@@ -199,7 +199,7 @@ export default function QuickPractice() {
           </div>
 
           {/* Question */}
-          <p style={{ fontSize:'18px', fontWeight:600, color:'#fff', lineHeight:1.6, marginBottom:'8px' }}>
+          <p className="question-text" style={{ fontSize:'18px', fontWeight:600, color:'#fff', lineHeight:1.6, marginBottom:'8px' }}>
             {question.question}
           </p>
 
@@ -301,8 +301,11 @@ export default function QuickPractice() {
 
       <style>{`
         @media (max-width: 640px) {
-          .score-grid { grid-template-columns: repeat(3, 1fr) !important; }
+          .score-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+          .score-grid .glass { padding: 14px !important; }
           .answer-row { flex-direction: column !important; }
+          .question-card { padding: 20px !important; }
+          .question-text { font-size: 15px !important; }
         }
       `}</style>
     </section>
